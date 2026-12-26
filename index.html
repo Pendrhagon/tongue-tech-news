@@ -1,13 +1,104 @@
 <!doctype html>
-<html lang="en">
+<html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>tongue-tech-news</title>
+
+    <title>Tongue | Tech News</title>
+
+    <meta
+      name="description"
+      content="Scopri le ultime notizie dal mondo della tecnologia, dell'informatica e dell'innovazione, direttamente da Hacker News."
+    />
+
+    <meta name="author" content="Leonardo Mallozzi" />
+    <meta name="theme-color" content="#420537" />
+
+    <!-- Open Graph metadata -->
+    <meta property="og:title" content="Tongue | Tech News" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta
+      property="og:description"
+      content="Le ultime notizie dal mondo della tecnologia e dell'innovazione."
+    />
   </head>
+
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <!-- Skip link for keyboard navigation -->
+    <a class="skip-link" href="#main-content"> Vai alle notizie </a>
+
+    <!-- Website header -->
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="brand" href="./" aria-label="Tongue - Pagina iniziale">
+          Tongue
+        </a>
+
+        <a
+          class="source-link"
+          href="https://news.ycombinator.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Fonte: Hacker News
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main id="main-content">
+      <!-- Hero section -->
+      <section class="hero" aria-labelledby="page-title">
+        <div class="container hero-content">
+          <h1 id="page-title">TECH <span>NEWS</span></h1>
+
+          <p>Le ultime notizie dal mondo della tecnologia</p>
+        </div>
+      </section>
+
+      <!-- News feed -->
+      <section class="container news-section" aria-labelledby="news-heading">
+        <h2 id="news-heading" class="visually-hidden">Ultime notizie</h2>
+
+        <!-- Dynamic news content -->
+        <div id="news-list" class="news-list"></div>
+
+        <!-- Loading and status messages -->
+        <p
+          id="status-message"
+          class="status-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+        <!-- Error messages -->
+        <p id="error-message" class="error-message" role="alert"></p>
+
+        <!-- News controls -->
+        <div class="news-controls">
+          <button id="load-more" class="primary-button" type="button" hidden>
+            Load more
+            <span aria-hidden="true">↓</span>
+          </button>
+
+          <button id="retry-button" class="primary-button" type="button" hidden>
+            Riprova
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Website footer -->
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <p>Tongue · Tech News</p>
+        <p>Progetto realizzato da Leonardo Mallozzi</p>
+      </div>
+    </footer>
+
+    <!-- Application entry point -->
+    <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>
