@@ -433,6 +433,19 @@ img {
   font-weight: 700;
 }
 
+.footer-credit {
+  display: grid;
+  gap: 4px;
+  font-size: 0.8125rem;
+  color: var(--color-white);
+}
+
+.footer-credit strong {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 /* ========================================
    11. Tablet layout
    ======================================== */
@@ -465,6 +478,10 @@ img {
    ======================================== */
 
 @media (max-width: 640px) {
+  .footer-credit strong span {
+    display: block;
+  }
+
   .header-content {
     flex-direction: column;
     gap: 0;
