@@ -7,9 +7,12 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "coverage": "vitest run --coverage.enabled --coverage.include=src/js/**/*.js --coverage.reporter=text"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.3.0",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
   }

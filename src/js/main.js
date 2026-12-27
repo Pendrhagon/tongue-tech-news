@@ -15,6 +15,9 @@ const newsManager = createNewsManager();
 // Track the total number of displayed stories
 let displayedNewsCount = 0;
 
+// Prevent overlapping interface updates
+let isLoading = false;
+
 // Build a status message for the current batch
 function getStatusMessage(result) {
   const messages = [];
@@ -44,34 +47,55 @@ function getStatusMessage(result) {
 
 // Load and display the next batch of news
 async function loadNews() {
-  setLoading(true);
+  // Ignore repeated requests while loading
+  if (isLoading) {
+    return;
+  }
+
+  isLoading = true;
+
+  let statusMessage = "";
 
   try {
+    setLoading(true);
+
     const result = await newsManager.loadMoreNews();
 
+    // Handle unavailable or exhausted news batches
     if (result === null) {
+      updateControls(newsManager.hasMoreNews());
       return;
     }
 
+    // Append new stories to the existing feed
     renderNews(result.news);
 
+    // Update the total number of displayed stories
     displayedNewsCount += result.news.length;
 
+    // Update button visibility
     updateControls(result.hasMore);
 
-    setLoading(false);
-
-    showStatus(getStatusMessage(result));
+    // Prepare the final status message
+    statusMessage = getStatusMessage(result);
   } catch (error) {
     console.error("Failed to load news:", error);
-
-    setLoading(false);
 
     showError(
       "Impossibile caricare le notizie. Controlla la connessione e riprova.",
     );
 
     updateControls(false, true);
+  } finally {
+    // Always restore the interface loading state
+    isLoading = false;
+
+    setLoading(false);
+  }
+
+  // Display the status after restoring the interface
+  if (statusMessage) {
+    showStatus(statusMessage);
   }
 }
 
