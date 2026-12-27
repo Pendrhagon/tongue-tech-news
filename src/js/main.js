@@ -23,22 +23,22 @@ function getStatusMessage(result) {
   const messages = [];
 
   if (result.news.length > 0) {
-    messages.push(`Notizie visualizzate: ${displayedNewsCount}.`);
+    messages.push(`Stories displayed: ${displayedNewsCount}.`);
   }
 
   if (result.failedCount > 0) {
-    messages.push(`Notizie non recuperate: ${result.failedCount}.`);
+    messages.push(`Failed to load: ${result.failedCount}.`);
   }
 
   if (result.skippedCount > 0) {
-    messages.push(`Notizie non disponibili: ${result.skippedCount}.`);
+    messages.push(`Unavailable stories: ${result.skippedCount}.`);
   }
 
   if (!result.hasMore) {
     messages.push(
       displayedNewsCount === 0
-        ? "Nessuna notizia disponibile."
-        : "Hai raggiunto la fine delle notizie.",
+        ? "No stories available."
+        : "You’ve reached the end of the feed.",
     );
   }
 
@@ -82,7 +82,7 @@ async function loadNews() {
     console.error("Failed to load news:", error);
 
     showError(
-      "Impossibile caricare le notizie. Controlla la connessione e riprova.",
+      "Could not load stories. Check your connection and try again.",
     );
 
     updateControls(false, true);

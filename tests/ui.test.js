@@ -269,10 +269,10 @@ describe("Discussion links", () => {
   });
 
   it.each([
-    [0, "0 commenti"],
-    [1, "1 commento"],
-    [5, "5 commenti"],
-    [100, "100 commenti"],
+    [0, "0 comments"],
+    [1, "1 comment"],
+    [5, "5 comments"],
+    [100, "100 comments"],
   ])("should format %i comments as %s", (comments, expectedText) => {
     ui.renderNews([createMockNews({ comments })]);
 
@@ -287,7 +287,7 @@ describe("Discussion links", () => {
     const commentsLink = newsList.querySelector(".news-comments");
 
     expect(commentsLink.getAttribute("aria-label")).toBe(
-      "Discussione su Hacker News: JavaScript Advanced. 5 commenti",
+      "Discussion on Hacker News: JavaScript Advanced. 5 comments",
     );
   });
 });
@@ -311,7 +311,7 @@ describe("Loading state", () => {
   it("should display a loading message", () => {
     ui.setLoading(true);
 
-    expect(statusMessage.textContent).toBe("Caricamento delle notizie...");
+    expect(statusMessage.textContent).toBe("Loading stories...");
   });
 
   it("should clear previous errors when loading starts", () => {
@@ -340,15 +340,15 @@ describe("Loading state", () => {
 // Test status and error messages
 describe("Status and error messages", () => {
   it("should display a custom status message", () => {
-    ui.showStatus("Notizie visualizzate: 10.");
+    ui.showStatus("Stories displayed: 10.");
 
-    expect(statusMessage.textContent).toBe("Notizie visualizzate: 10.");
+    expect(statusMessage.textContent).toBe("Stories displayed: 10.");
   });
 
   it("should display a custom error message", () => {
-    ui.showError("Errore di connessione.");
+    ui.showError("Connection error.");
 
-    expect(errorMessage.textContent).toBe("Errore di connessione.");
+    expect(errorMessage.textContent).toBe("Connection error.");
   });
 
   it("should clear the status when displaying an error", () => {

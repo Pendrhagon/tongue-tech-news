@@ -2,7 +2,7 @@
 const HACKER_NEWS_URL = "https://news.ycombinator.com/item?id=";
 
 // Format publication dates for Italian users
-const dateFormatter = new Intl.DateTimeFormat("it-IT", {
+const dateFormatter = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
   month: "2-digit",
   year: "numeric",

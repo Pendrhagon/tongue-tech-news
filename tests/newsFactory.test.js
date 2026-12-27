@@ -212,7 +212,7 @@ describe("News URL validation", () => {
   });
 });
 
-// Test Italian date formatting and time zone conversion
+// Test British English date formatting and time zone conversion
 describe("News date formatting", () => {
   it("should format dates using Italian standard time", () => {
     // January 15, 2026 at 12:00 UTC

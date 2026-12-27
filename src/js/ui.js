@@ -55,13 +55,13 @@ function createNewsArticle(news) {
 
   const commentsLink = createExternalLink(
     news.discussionUrl,
-    `${news.comments} ${news.comments === 1 ? "commento" : "commenti"}`,
+    `${news.comments} ${news.comments === 1 ? "comment" : "comments"}`,
     "news-comments",
   );
 
   commentsLink.setAttribute(
     "aria-label",
-    `Discussione su Hacker News: ${news.title}. ${commentsLink.textContent}`,
+    `Discussion on Hacker News: ${news.title}. ${commentsLink.textContent}`,
   );
 
   article.append(content, commentsLink);
@@ -88,7 +88,7 @@ export function setLoading(isLoading) {
   retryButton.disabled = isLoading;
 
   if (isLoading) {
-    statusMessage.textContent = "Caricamento delle notizie...";
+    statusMessage.textContent = "Loading stories...";
     errorMessage.textContent = "";
   } else {
     statusMessage.textContent = "";

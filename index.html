@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,7 +19,7 @@
 
     <meta
       name="description"
-      content="Scopri le ultime notizie dal mondo della tecnologia, dell'informatica e dell'innovazione, direttamente da Hacker News."
+      content="Browse the latest tech stories from Hacker News. Open the original articles and join the discussion on each story."
     />
 
     <meta name="author" content="Leonardo Mallozzi" />
@@ -28,10 +28,10 @@
     <!-- Open Graph metadata -->
     <meta property="og:title" content="Tongue | Tech News" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="it_IT" />
+    <meta property="og:locale" content="en_GB" />
     <meta
       property="og:description"
-      content="Le ultime notizie dal mondo della tecnologia e dell'innovazione."
+      content="Explore the latest tech stories and discussions from Hacker News."
     />
 
     <!-- Main stylesheet -->
@@ -40,12 +40,12 @@
 
   <body>
     <!-- Skip link for keyboard navigation -->
-    <a class="skip-link" href="#main-content"> Vai alle notizie </a>
+    <a class="skip-link" href="#main-content"> Skip to news </a>
 
     <!-- Website header -->
     <header class="site-header">
       <div class="container header-content">
-        <a class="brand" href="./" aria-label="Tongue - Pagina iniziale">
+        <a class="brand" href="./" aria-label="Tongue - Home">
           <img
             class="brand-logo"
             src="/src/img/tongue-logo.webp"
@@ -61,7 +61,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          Fonte: Hacker News
+          Source: Hacker News
           <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -74,13 +74,13 @@
         <div class="container hero-content">
           <h1 id="page-title">TECH <span>NEWS</span></h1>
 
-          <p>Le ultime notizie dal mondo della tecnologia</p>
+          <p>The latest from the tech world</p>
         </div>
       </section>
 
       <!-- News feed -->
       <section class="container news-section" aria-labelledby="news-heading">
-        <h2 id="news-heading" class="visually-hidden">Ultime notizie</h2>
+        <h2 id="news-heading" class="visually-hidden">Latest stories</h2>
 
         <!-- Dynamic news content -->
         <div id="news-list" class="news-list"></div>
@@ -104,7 +104,7 @@
           </button>
 
           <button id="retry-button" class="primary-button" type="button" hidden>
-            Riprova
+            Try again
           </button>
         </div>
       </section>

@@ -139,7 +139,7 @@ describe("Application startup", () => {
 
     await startApp();
 
-    expect(getElements().status.textContent).toBe("Notizie visualizzate: 10.");
+    expect(getElements().status.textContent).toBe("Stories displayed: 10.");
   });
 
   it("shows Load more when additional IDs are available", async () => {
@@ -164,7 +164,7 @@ describe("Application startup", () => {
     expect(fetchNewsById).not.toHaveBeenCalled();
     expect(getArticles()).toHaveLength(0);
 
-    expect(status.textContent).toBe("Nessuna notizia disponibile.");
+    expect(status.textContent).toBe("No stories available.");
 
     expect(loadMore.hidden).toBe(true);
     expect(retry.hidden).toBe(true);
@@ -240,7 +240,7 @@ describe("Progressive news loading", () => {
 
     await waitForLoadingToFinish();
 
-    expect(getElements().status.textContent).toBe("Notizie visualizzate: 20.");
+    expect(getElements().status.textContent).toBe("Stories displayed: 20.");
   });
 
   it("handles an incomplete final batch", async () => {
@@ -267,7 +267,7 @@ describe("Progressive news loading", () => {
     expect(retry.hidden).toBe(true);
 
     expect(status.textContent).toBe(
-      "Notizie visualizzate: 10. Hai raggiunto la fine delle notizie.",
+      "Stories displayed: 10. You’ve reached the end of the feed.",
     );
   });
 });
@@ -289,7 +289,7 @@ describe("Partial failures and unavailable stories", () => {
     expect(getArticles()).toHaveLength(8);
 
     expect(getElements().status.textContent).toBe(
-      "Notizie visualizzate: 8. Notizie non recuperate: 2.",
+      "Stories displayed: 8. Failed to load: 2.",
     );
 
     expect(getElements().error.textContent).toBe("");
@@ -311,7 +311,7 @@ describe("Partial failures and unavailable stories", () => {
     expect(getArticles()).toHaveLength(9);
 
     expect(getElements().status.textContent).toBe(
-      "Notizie visualizzate: 9. Notizie non disponibili: 1.",
+      "Stories displayed: 9. Unavailable stories: 1.",
     );
   });
 
@@ -335,7 +335,7 @@ describe("Partial failures and unavailable stories", () => {
     expect(getArticles()).toHaveLength(7);
 
     expect(getElements().status.textContent).toBe(
-      "Notizie visualizzate: 7. Notizie non recuperate: 2. Notizie non disponibili: 1.",
+      "Stories displayed: 7. Failed to load: 2. Unavailable stories: 1.",
     );
   });
 
@@ -352,7 +352,7 @@ describe("Partial failures and unavailable stories", () => {
     expect(getArticles()).toHaveLength(0);
 
     expect(getElements().status.textContent).toBe(
-      "Notizie non disponibili: 3. Nessuna notizia disponibile.",
+      "Unavailable stories: 3. No stories available.",
     );
   });
 
@@ -376,7 +376,7 @@ describe("Partial failures and unavailable stories", () => {
     expect(getArticles()).toHaveLength(11);
 
     expect(getElements().status.textContent).toBe(
-      "Notizie visualizzate: 11. Hai raggiunto la fine delle notizie.",
+      "Stories displayed: 11. You’ve reached the end of the feed.",
     );
   });
 });
@@ -394,7 +394,7 @@ describe("Error handling and retry", () => {
     const { error: errorMessage, status } = getElements();
 
     expect(errorMessage.textContent).toBe(
-      "Impossibile caricare le notizie. Controlla la connessione e riprova.",
+      "Could not load stories. Check your connection and try again.",
     );
 
     expect(status.textContent).toBe("");
@@ -437,7 +437,7 @@ describe("Error handling and retry", () => {
     expect(retry.hidden).toBe(true);
     expect(loadMore.hidden).toBe(false);
 
-    expect(status.textContent).toBe("Notizie visualizzate: 10.");
+    expect(status.textContent).toBe("Stories displayed: 10.");
   });
 
   it("preserves existing stories when the next batch fails", async () => {
@@ -532,7 +532,7 @@ describe("Loading state and accessibility", () => {
       expect(loadMore.disabled).toBe(true);
       expect(retry.disabled).toBe(true);
 
-      expect(status.textContent).toBe("Caricamento delle notizie...");
+      expect(status.textContent).toBe("Loading stories...");
     } finally {
       pendingStory.resolve(createStory(11));
 
