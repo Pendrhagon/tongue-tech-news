@@ -104,7 +104,10 @@ img {
 }
 
 .skip-link:focus {
-  top: 16px;
+  position: static;
+  display: block;
+  width: fit-content;
+  margin: 12px auto;
 }
 
 /* ========================================
