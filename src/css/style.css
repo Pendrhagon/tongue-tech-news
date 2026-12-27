@@ -413,17 +413,19 @@ img {
    ======================================== */
 
 .site-footer {
-  padding-block: 26px;
+  /* Leave room below the author credit for the floating Netlify badge. */
+  padding-block: 26px 80px;
   background-color: var(--color-primary-dark);
   color: var(--color-white);
 }
 
 .footer-content {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
   font-size: 0.9rem;
+  text-align: left;
 }
 
 .footer-content p:first-child {
@@ -549,12 +551,6 @@ img {
 
   .primary-button {
     width: 100%;
-  }
-
-  .footer-content {
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
   }
 }
 
