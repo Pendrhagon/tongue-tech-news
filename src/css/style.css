@@ -173,7 +173,7 @@ img {
       rgba(66, 5, 55, 0.32) 60%,
       rgba(66, 5, 55, 0) 74%
     ),
-    url("../img/tongue-chip.png");
+    url("../img/tongue-chip.webp");
   background-position:
     center,
     right center;
@@ -485,7 +485,7 @@ img {
         rgba(66, 5, 55, 0.08) 72%,
         rgba(66, 5, 55, 0) 100%
       ),
-      url("../img/tongue-chip.png");
+      url("../img/tongue-chip.webp");
     background-position:
       center,
       right -35px center;
